@@ -1,0 +1,112 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --accent: #4f46e5;
+  --muted: #6b7280;
+}
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+  color: #111;
+}
+header {
+  background: var(--card);
+  padding: 18px 24px;
+  border-bottom: 1px solid #e6e9f2;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--accent);
+}
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+}
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(22, 28, 45, 0.06);
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+input, select, textarea, button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e9f2;
+  font-size: 14px;
+}
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pro-item {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed #eef2ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.slot {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #e6e9f2;
+  font-size: 13px;
+}
+.slot.taken {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+.slot.selected {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #1e40af;
+}
+.appointments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.appt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px

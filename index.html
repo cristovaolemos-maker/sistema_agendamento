@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MediSync - Prova</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MediSync</h1>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Novo profissional</h3>
+          <div class="small">Adicione médicos/terapeutas para aparecerem na lista</div>
+          <div style="margin-top:10px">
+            <label>Nome</label>
+            <input id="proName" placeholder="Dr. João Silva" />
+            <label style="margin-top:8px">Especialidade</label>
+            <input id="proSpecialty" placeholder="Cardiologia / Psicologia" />
+            <label style="margin-top:8px">Intervalo de agenda (min)</label>
+            <select id="slotInterval"><option value="15">15</option><option value="30" selected>30</option><option value="60">60</option></select>
+            <label style="margin-top:8px">Horário de trabalho</label>
+            <div style="display:flex;gap:8px"><input id="workStart" type="time" value="09:00"/><input id="workEnd" type="time" value="17:00"/></div>
+            <button id="addPro" style="margin-top:10px">Adicionar profissional</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Profissionais</h3>
+          <div class="small">Clique para selecionar e ver horários disponíveis</div>
+          <div id="proList" class="pro-list"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Agendar consulta</h3>
+          <div class="small">Preencha os dados e escolha horário</div>
+          <label style="margin-top:8px">Paciente</label>
+          <input id="clientName" placeholder="Nome do paciente" />
+          <label style="margin-top:8px">Data</label>
+          <input id="date" type="date" />
+          <label style="margin-top:8px">Motivo / Observação</label>
+          <textarea id="note" rows="2" placeholder="Ex: revisão / primeira consulta"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+            <button id="bookBtn">Reservar horário</button>
+            <button id="clearBtn" style="background:#e5e7eb;color:#111">Limpar</button>
+          </div>
+          <div id="slotRow" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h3 id="rightTitle">Agenda</h3>
+              <div class="small" id="selectedProMeta">Nenhum profissional selecionado</div>
+            </div>
+            <div class="topbar">
+              <input id="search" placeholder="Pesquisar paciente / especialidade" />
+              <button id="exportBtn" style="background:#10b981">Exportar CSV</button>
+              <button id="resetData" style="background:#ef4444">Apagar tudo</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>Visualizar por data</label>
+            <input id="viewDate" type="date" />
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Compromissos</h4>
+            <div id="appointments" class="appointments"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Instruções rápidas</h3>
+          <ul class="small">
+            <li>Adicione profissionais à esquerda.</li>
+            <li>Selecione um profissional para ver os horários.</li>
+            <li>Escolha data, paciente e clique em um horário para reservar.</li>
+            <li>O sistema salva os dados no <strong>localStorage</strong> do navegador.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
